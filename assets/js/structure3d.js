@@ -11,10 +11,10 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var SYS = {
-    gravity: { name: 'Gravity frame', color: '#9aa1a7' },
-    mrf:     { name: 'Moment-resisting frame', color: '#24282c' },
+    gravity: { name: 'Gravity frame', color: '#b4babf' },
+    mrf:     { name: 'Moment-resisting frame', color: '#1f5fae' },
     cbf:     { name: 'Braced frame', color: '#d1462f' },
-    truss:   { name: 'South-wing truss', color: '#3d6f99' }
+    truss:   { name: 'South-wing truss', color: '#1f9a83' }
   };
   var on = { gravity: true, mrf: true, cbf: true, truss: true, floors: true };
 
@@ -191,7 +191,7 @@
       var depth = Math.max(0.45, Math.min(1.6, ref / it.z)) * Math.max(0.6, Math.min(1, F / 800));
       var hot = hover && hover.m === m;
       var same = hover && hover.m.label === m.label;
-      ctx.strokeStyle = hot || same ? '#d1462f' : s.color;
+      ctx.strokeStyle = hot || same ? '#111417' : s.color;
       ctx.globalAlpha = hover && !same ? 0.55 : 1;
       ctx.lineWidth = (m.w * depth) * (hot || same ? 1.7 : 1);
       ctx.lineCap = 'round';
