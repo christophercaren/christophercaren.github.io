@@ -50,6 +50,32 @@
       </div>
     </section>
 
+    <section class="section" id="model">
+      <h2>The structure in 3D</h2>
+      <figure class="model3d" id="model3d">
+        <div class="m3-stage">
+          <canvas tabindex="0" aria-label="Interactive 3D model of the steel building. Drag to rotate; use the arrow keys when focused, and plus or minus to zoom."></canvas>
+          <div class="m3-tip" hidden></div>
+        </div>
+        <div class="m3-bar">
+          <div class="m3-layers" role="group" aria-label="Show or hide structural systems">
+            <button type="button" data-layer="mrf" aria-pressed="true"><i style="background:#24282c"></i>Moment frames</button>
+            <button type="button" data-layer="cbf" aria-pressed="true"><i style="background:#d1462f"></i>Braced frames</button>
+            <button type="button" data-layer="gravity" aria-pressed="true"><i style="background:#9aa1a7"></i>Gravity framing</button>
+            <button type="button" data-layer="truss" aria-pressed="true"><i style="background:#3d6f99"></i>Trusses</button>
+            <button type="button" data-layer="floors" aria-pressed="true"><i style="background:#c9cdd0"></i>Floors</button>
+          </div>
+          <div class="m3-view">
+            <button type="button" data-act="in" aria-label="Zoom in">+</button>
+            <button type="button" data-act="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" data-act="reset">Reset view</button>
+          </div>
+        </div>
+        <figcaption><b>Interactive model.</b> Drag to rotate, and hover over or tap a member to name it. Turn the systems on and off to see how the building carries load: moment frames on lines A and C resist east&ndash;west wind, braced frames on lines 1 and 5 resist north&ndash;south wind, and the gravity framing and south-wing trusses carry floor, roof, patio and equipment loads to the columns. Geometry follows our ETABS model; member sizes are not to scale.</figcaption>
+      </figure>
+      <noscript><p>The interactive model needs JavaScript. The ETABS model is shown in Figure 2 below.</p></noscript>
+    </section>
+
     <section class="section">
       <div class="two-col">
         <article class="prose">
@@ -230,5 +256,6 @@
       <span>Mississauga, Ontario</span>
     </div>
   </footer>
+  <script src="../assets/js/structure3d.js"></script>
 </body>
 </html>
