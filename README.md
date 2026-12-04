@@ -1,16 +1,15 @@
-## Hi there 👋
+# Christopher Caren: Civil Engineering Portfolio
 
-<!--
-**christophercaren/christophercaren** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Static portfolio website for CIV382 (University of Toronto), hosted on GitHub Pages.
 
-Here are some ideas to get you started:
+## Structure
+- `index.html`: home page, global introduction and list of entries
+- `entries/`: one page per portfolio entry
+- `assets/css/style.css`: shared styles
+- `assets/img/`: images
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Adding an entry
+Copy an existing page in `entries/`, then replace the content. Add a card for it in `index.html` under `#entries`.
+
+## Publishing
+Settings → Pages → Deploy from branch → `main` / root.
