@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Steel Office Building Structural Design | Christopher Caren</title>
   <meta name="description" content="Portfolio entry: structural design of a two-storey steel office building to CSA S16-24 and NBCC 2020, CIV312, Fall 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="../index.html">Christopher Caren <span>| Civil Engineering</span></a>
+      <a class="brand" href="../index.html">Christopher Caren</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#entries" aria-current="page">Portfolio</a>
+        <a href="../index.html#work" aria-current="page">Work</a>
+        <a href="../index.html#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -22,12 +25,12 @@
   <section class="hero entry">
     <div class="inner">
       <div>
-        <p class="eyebrow">Entry 02 · Third-Year Course Project</p>
-        <h1>Steel Office Building Structural Design</h1>
+        <p class="eyebrow">Entry 02, third-year course project</p>
+        <h1>Steel office building structural design</h1>
         <dl class="title-block">
           <div><dt>Course</dt><dd>CIV312 Steel &amp; Timber Design, U of T</dd></div>
-          <div><dt>Role</dt><dd>ETABS model lead · Truss &amp; brace connection design</dd></div>
-          <div><dt>Codes</dt><dd>CSA S16-24 · NBCC 2020</dd></div>
+          <div><dt>Role</dt><dd>ETABS model lead; truss &amp; brace connection design</dd></div>
+          <div><dt>Codes</dt><dd>CSA S16-24, NBCC 2020</dd></div>
           <div><dt>Date</dt><dd>Fall 2026</dd></div>
         </dl>
       </div>
@@ -52,7 +55,7 @@
         <article class="prose">
 
           <!-- 1. Brief -->
-          <p class="eyebrow">1.0 · The brief</p>
+          <p class="eyebrow">1.0&ensp;The brief</p>
           <h2>A two-storey office with a rooftop patio</h2>
           <p>The client, a Québec City company, wanted a new office to bring employees back in person. The building measures 30&nbsp;m by 24&nbsp;m in plan, with four 7.5&nbsp;m bays one way and three 8&nbsp;m bays the other. The north and central wings are two storeys of office space. The south wing is a single tall storey for events and exhibitions. Its roof becomes a patio on one side and a regular roof on the other, and the regular roof carries a 60&nbsp;kN mechanical unit.</p>
 
@@ -66,7 +69,7 @@
           <p>The structure separates gravity loads from lateral loads. Gravity loads pass from a one-way deck slab to joists spaced at 2&nbsp;m, then to girders and, in the south wing, to roof trusses. From there they go into the columns and the foundations. Wind is resisted by two braced frames in the north–south direction and two moment-resisting frames in the east–west direction.</p>
 
           <!-- 2. Process -->
-          <p class="eyebrow" style="margin-top:48px">2.0 · Design process</p>
+          <p class="eyebrow" style="margin-top:88px">2.0&ensp;Design process</p>
           <h2>From hand calculations to a calculated model</h2>
           <p>We designed the building in two stages. In each stage, the hand calculations and the computer model checked each other.</p>
           <ol class="steps">
@@ -86,7 +89,7 @@
           </figure>
 
           <!-- 3. ETABS -->
-          <p class="eyebrow" style="margin-top:48px">3.0 · Modelling</p>
+          <p class="eyebrow" style="margin-top:88px">3.0&ensp;Modelling</p>
           <h2>Building the model in ETABS</h2>
           <p>This was my first time using ETABS. Most of the work was making the model behave like the real structure and not like a default frame. Each assumption in the brief became a setting in the model:</p>
           <ul>
@@ -103,7 +106,7 @@
           </figure>
 
           <!-- 4. Loads -->
-          <p class="eyebrow" style="margin-top:48px">4.0 · Loads and combinations</p>
+          <p class="eyebrow" style="margin-top:88px">4.0&ensp;Loads and combinations</p>
           <h2>Testing every way the building can be loaded</h2>
           <p>We split the loads into separate patterns so ETABS could combine them in every arrangement NBCC requires. This mattered most for wind. The brief gave three pressure zones (P1&nbsp;=&nbsp;3.0&nbsp;kPa, P2&nbsp;=&nbsp;−1.9&nbsp;kPa, P3&nbsp;=&nbsp;−2.9&nbsp;kPa) and warned that wind can reverse direction. We modelled ten wind patterns that cover both building directions and their reversals, so the worst case for each member is found by checking every option instead of guessing one.</p>
 
@@ -126,7 +129,7 @@
           <p>We checked the model before trusting it. Before using the ETABS axial, shear and moment demands for design, we verified them against hand calculations, including the brace in compression, the first-storey column and the moment-frame beam.</p>
 
           <!-- 5. Members -->
-          <p class="eyebrow" style="margin-top:48px">5.0 · Member design</p>
+          <p class="eyebrow" style="margin-top:88px">5.0&ensp;Member design</p>
           <h2>Sizing every member to CSA S16-24</h2>
           <p>With the governing forces known, we designed each member type for the failure modes that apply to it. Braces were designed as tension–compression members, governed by buckling. Moment-frame beams and columns were designed as beam-columns using the combined axial and bending checks. Gravity girders were checked for bending with lateral support only at the joists. Truss members were designed for axial force. All steel is G40.21 350W.</p>
 
@@ -145,7 +148,7 @@
           </div>
 
           <!-- 6. Connection -->
-          <p class="eyebrow" style="margin-top:48px">6.0 · Connection design</p>
+          <p class="eyebrow" style="margin-top:88px">6.0&ensp;Connection design</p>
           <h2>Detailing the brace-to-gusset splice</h2>
           <p>The braced-frame connection has to carry the full first-storey brace tension into the beam–column joint. The brief required two splice plates, one on each side of the brace web, bolted to a gusset that is welded to the girder and the column.</p>
 
@@ -180,7 +183,7 @@
           <p>The drawings also show why detailing matters. The brace web (8.89&nbsp;mm) is thinner than the gusset (10&nbsp;mm), so a 1&nbsp;mm filler is needed for the splice plates to sit flat on both sides. This kind of detail doesn't show up in a hand calculation, but a fabricator would see it right away. It is the design-for-construction thinking that links this entry to my work term.</p>
 
           <!-- 7. Team -->
-          <p class="eyebrow" style="margin-top:48px">7.0 · Collaboration</p>
+          <p class="eyebrow" style="margin-top:88px">7.0&ensp;Collaboration</p>
           <h2>Working as a design team</h2>
           <p>We split the building the way a design office would: by system. Each of the four of us owned one system: the trusses, the moment-resisting frames, the gravity frame or the braced frames. We set internal deadlines ahead of both the preliminary and final submissions. Because I ran the ETABS model, every system passed through me. Forces from the model went out to each owner, and their section choices came back into the model. That made me the natural person to check that everyone's numbers agreed.</p>
           <h3>Catching a loading error early</h3>
@@ -212,16 +215,19 @@
     <hr class="rule">
     <section class="section">
       <nav class="pager" aria-label="Entries">
-        <a href="work-term-eis.html">← Previous: On-Site Inspection</a>
-        <a href="../index.html#entries">All entries →</a>
+        <a href="work-term-eis.html">Previous: On-site inspection</a>
+        <a href="../index.html#work">All entries</a>
       </nav>
     </section>
   </main>
 
   <footer class="site-footer" id="contact">
     <div class="inner">
-      <span>Christopher Caren · Mississauga, ON</span>
-      <span><a href="mailto:chris.caren@mail.utoronto.ca">chris.caren@mail.utoronto.ca</a> · <a href="https://linkedin.com/in/christophercaren">LinkedIn</a></span>
+      <div>
+        <p class="foot-big"><a href="mailto:chris.caren@mail.utoronto.ca">chris.caren@mail.utoronto.ca</a></p>
+        <span><a href="https://linkedin.com/in/christophercaren">LinkedIn</a></span>
+      </div>
+      <span>Mississauga, Ontario</span>
     </div>
   </footer>
 </body>
