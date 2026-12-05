@@ -82,7 +82,7 @@
   var ZB = L2 - 1.2;
   for (var tx = 2.5; tx < 30; tx += 2.5) {
     var bay = Math.floor(tx / 7.5);
-    var where = (tx >= 22.5) ? 'mechanical roof' : 'patio';
+    var where = (tx <= 7.5) ? 'mechanical roof' : 'patio';
     var lab = 'Truss at ' + tx.toFixed(1) + ' m (' + where + ')';
     var yy = function (t) { return Y.D - t; };
     for (var k = 0; k < top.length - 1; k++) add([tx, yy(top[k]), L2], [tx, yy(top[k + 1]), L2], 'truss', 1.5, lab + ', top chord');
@@ -101,11 +101,11 @@
   // Floor and roof planes
   P.push({ pts: [[0, 0, RF], [30, 0, RF], [30, 16, RF], [0, 16, RF]], label: 'Roof' });
   P.push({ pts: [[0, 0, L2], [30, 0, L2], [30, 16, L2], [0, 16, L2]], label: 'Level 2 office floor' });
-  P.push({ pts: [[0, 16, L2], [22.5, 16, L2], [22.5, 24, L2], [0, 24, L2]], label: 'Rooftop patio' });
-  P.push({ pts: [[22.5, 16, L2], [30, 16, L2], [30, 24, L2], [22.5, 24, L2]], label: 'Mechanical roof' });
+  P.push({ pts: [[7.5, 16, L2], [30, 16, L2], [30, 24, L2], [7.5, 24, L2]], label: 'Rooftop patio' });
+  P.push({ pts: [[0, 16, L2], [7.5, 16, L2], [7.5, 24, L2], [0, 24, L2]], label: 'Mechanical roof' });
 
-  // Mechanical unit (60 kN) on the trusses at 25.0 and 27.5 m, 2.25-5.75 m from C
-  var ex0 = 24.6, ex1 = 27.9, ey0 = Y.C + 2.25, ey1 = Y.C + 5.75, ez0 = L2, ez1 = L2 + 1.6;
+  // Mechanical unit (60 kN) on the trusses at 2.5 and 5.0 m (bay 1-2), 2.25-5.75 m from C
+  var ex0 = 2.1, ex1 = 5.4, ey0 = Y.C + 2.25, ey1 = Y.C + 5.75, ez0 = L2, ez1 = L2 + 1.6;
   var box = [[ex0, ey0, ez0], [ex1, ey0, ez0], [ex1, ey1, ez0], [ex0, ey1, ez0], [ex0, ey0, ez1], [ex1, ey0, ez1], [ex1, ey1, ez1], [ex0, ey1, ez1]];
   [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) {
     M.push({ a: box[e[0]], b: box[e[1]], sys: 'equip', w: 1, label: 'Mechanical unit, 60 kN' });
