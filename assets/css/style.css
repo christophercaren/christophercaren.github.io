@@ -234,3 +234,14 @@ table.data .mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m3-view button { padding: 5px 12px; }
 .model3d figcaption { max-width: 80ch; }
 @media (max-width: 640px) { .m3-bar button { font-size: 13px; padding: 4px 10px; } .model3d canvas { height: 380px; } }
+
+/* ---------- Display type: Helvetica for large bold text ---------- */
+:root { --display: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.home-hero h1, .hero.entry h1, h2, h3, .stat b, .foot-big, .brand, blockquote.pull {
+  font-family: var(--display);
+  font-stretch: normal;
+  font-variation-settings: normal;
+}
+.home-hero h1 { letter-spacing: -.045em; }
+.hero.entry h1 { letter-spacing: -.035em; }
+.band > h2 { font-family: var(--font); }
