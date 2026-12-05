@@ -107,7 +107,7 @@
     var hg = document.getElementById('hangers'), load = document.getElementById('load');
     var lLine = document.getElementById('loadLine'), lHead = document.getElementById('loadHead'), lText = document.getElementById('loadText');
     var readout = document.getElementById('readout');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false; // animations play on every device, by request
 
     function archY(x) { var u = (x - 600) / (SPAN / 2); return DECK - RISE * (1 - u * u); }
 

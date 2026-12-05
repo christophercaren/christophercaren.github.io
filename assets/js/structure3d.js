@@ -8,7 +8,7 @@
   var canvas = root.querySelector('canvas');
   var tip = root.querySelector('.m3-tip');
   var ctx = canvas.getContext('2d');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; // animations play on every device, by request
 
   var SYS = {
     gravity: { name: 'Gravity frame', color: '#b4babf' },
