@@ -213,13 +213,35 @@
   }
 
   // ---------- Interaction ----------
-  var dragging = false, lastX = 0, lastY = 0, moved = 0, auto = !reduce, raf = null;
+  // Spins slowly on its own. A click, drag, key press or zoom hands control to the visitor;
+  // once they let go (or move off the model) it eases back into spinning.
+  var dragging = false, lastX = 0, lastY = 0, moved = 0, raf = null;
+  var SPIN = 0.0022, spin = reduce ? 0 : SPIN, auto = !reduce, inside = false, onScreen = true, idle = null;
+  var RESUME_OUT = 2500, RESUME_IN = 6000;
 
-  function stopAuto() { auto = false; }
-  function loop() {
+  function frame() {
     raf = null;
-    if (auto) { cam.yaw += 0.0022; draw(); raf = requestAnimationFrame(loop); }
+    var goal = auto ? SPIN : 0;
+    spin += (goal - spin) * 0.04;
+    if (Math.abs(goal - spin) < 0.00002) spin = goal;
+    if (spin > 0.00001) { cam.yaw += spin; draw(); }
+    if (onScreen && (auto || spin > 0.00001)) raf = requestAnimationFrame(frame);
   }
+  function kick() { if (!raf && onScreen) raf = requestAnimationFrame(frame); }
+  function takeControl() {
+    auto = false; spin = 0; clearTimeout(idle);
+    root.classList.add('manual');
+  }
+  function release(delay) {
+    if (reduce) return;
+    clearTimeout(idle);
+    idle = setTimeout(function () {
+      if (dragging) return;
+      auto = true; hover = null; tip.hidden = true;
+      root.classList.remove('manual'); kick();
+    }, delay);
+  }
+  function interacted() { takeControl(); release(inside ? RESUME_IN : RESUME_OUT); }
 
   function pick(mx, my) {
     var best = null, bd = 9;
@@ -241,8 +263,9 @@
     tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
 
+  canvas.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') inside = true; });
   canvas.addEventListener('pointerdown', function (e) {
-    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; stopAuto();
+    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; takeControl();
     canvas.setPointerCapture(e.pointerId); root.classList.add('grabbing');
   });
   canvas.addEventListener('pointermove', function (e) {
@@ -256,9 +279,10 @@
       hover = null; tip.hidden = true; draw();
       return;
     }
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || auto) return;   // no labels while it spins on its own
+    release(RESUME_IN);                               // still looking: keep it paused
     var h = pick(mx, my);
-    if ((h && h.m) !== (hover && hover.m)) { hover = h; if (h) stopAuto(); draw(); }
+    if ((h && h.m) !== (hover && hover.m)) { hover = h; draw(); }
     showTip(hover, mx, my);
   });
   function endDrag(e) {
@@ -268,13 +292,18 @@
       var r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
       hover = pick(mx, my); draw(); showTip(hover, mx, my);
     }
+    release(e.pointerType === 'mouse' && inside ? RESUME_IN : RESUME_OUT);
   }
   canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', function () { dragging = false; root.classList.remove('grabbing'); });
-  canvas.addEventListener('pointerleave', function (e) { if (!dragging && e.pointerType === 'mouse') { hover = null; tip.hidden = true; draw(); } });
+  canvas.addEventListener('pointercancel', function () { dragging = false; root.classList.remove('grabbing'); release(RESUME_OUT); });
+  canvas.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    inside = false;
+    if (!dragging) { hover = null; tip.hidden = true; draw(); if (!auto) release(RESUME_OUT); }
+  });
   canvas.addEventListener('wheel', function (e) {
     if (!(e.ctrlKey || e.metaKey || document.activeElement === canvas)) return;
-    e.preventDefault(); stopAuto(); zoom(e.deltaY > 0 ? 1.08 : 1 / 1.08);
+    e.preventDefault(); interacted(); zoom(e.deltaY > 0 ? 1.08 : 1 / 1.08);
   }, { passive: false });
   canvas.addEventListener('keydown', function (e) {
     var k = e.key, used = true;
@@ -282,10 +311,10 @@
     else if (k === 'ArrowRight') cam.yaw -= 0.08;
     else if (k === 'ArrowUp') cam.pitch = Math.min(1.45, cam.pitch + 0.06);
     else if (k === 'ArrowDown') cam.pitch = Math.max(0.05, cam.pitch - 0.06);
-    else if (k === '+' || k === '=') { zoom(1 / 1.1); return e.preventDefault(); }
-    else if (k === '-') { zoom(1.1); return e.preventDefault(); }
+    else if (k === '+' || k === '=') { e.preventDefault(); interacted(); return zoom(1 / 1.1); }
+    else if (k === '-') { e.preventDefault(); interacted(); return zoom(1.1); }
     else used = false;
-    if (used) { e.preventDefault(); stopAuto(); draw(); }
+    if (used) { e.preventDefault(); interacted(); draw(); }
   });
 
   function zoom(f) { cam.dist = Math.max(18, Math.min(110, cam.dist * f)); draw(); }
@@ -298,19 +327,20 @@
       hover = null; tip.hidden = true; draw();
     });
   });
-  root.querySelector('[data-act="in"]').addEventListener('click', function () { stopAuto(); zoom(1 / 1.15); });
-  root.querySelector('[data-act="out"]').addEventListener('click', function () { stopAuto(); zoom(1.15); });
+  root.querySelector('[data-act="in"]').addEventListener('click', function () { interacted(); zoom(1 / 1.15); });
+  root.querySelector('[data-act="out"]').addEventListener('click', function () { interacted(); zoom(1.15); });
   root.querySelector('[data-act="reset"]').addEventListener('click', function () {
     cam.yaw = home.yaw; cam.pitch = home.pitch; cam.dist = home.dist; hover = null; tip.hidden = true; draw();
+    release(RESUME_OUT);
   });
 
-  // Only spin while the model is on screen
+  // Pause the animation while the model is off screen
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting && auto && !raf) raf = requestAnimationFrame(loop); });
+      es.forEach(function (en) { onScreen = en.isIntersecting; if (onScreen) kick(); });
     }).observe(canvas);
   }
   window.addEventListener('resize', resize);
   resize();
-  if (auto && !raf) raf = requestAnimationFrame(loop);
+  kick();
 })();

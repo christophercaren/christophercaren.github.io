@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="inner">
       <a class="brand" href="../index.html">Christopher Caren</a>
@@ -38,25 +39,14 @@
   </section>
 
   <main>
-    <!-- ===== Entry introduction (required by CIV382) ===== -->
-    <section class="section">
-      <div class="intro-box">
-        <p class="eyebrow">Introduction</p>
-        <div class="prose">
-          <p>This entry comes from the term project for CIV312: Steel and Timber Design, which I completed in Fall 2026. Working as a design team, we acted as a structural engineering firm hired to design a new two-storey steel office building in Québec City. The building has open-plan offices, a single-storey event space and a rooftop patio that carries a 60&nbsp;kN mechanical unit. The project ran in two stages: a preliminary design based on hand calculations, then a final design that included an ETABS model, full member design to CSA S16-24 and NBCC 2020, and three detailed connections drawn to scale in AutoCAD.</p>
-          <p>This is the most complete structural design I have done: we started with a blank floor plan, worked through loads, analysis, member sizing and connections, and ended with drawings a fabricator could read. Throughout the project, I checked the ETABS output against hand calculations before using it for design.</p>
-          <p><b>Attribution:</b> This was a group project of four students, and each of us led one structural system. I was responsible for the full ETABS model, the south-wing truss system, and the design and drafting of the brace-to-gusset connection. My teammates led the moment-resisting frames, the gravity frame and the braced frames. I also supported calculations across the team and checked my teammates' work. Sections 3, 4 and 6 and the truss design in Section 2 are mainly my own work. The member table and the overall design process show the team's combined result.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="model">
-      <h2>The structure in 3D</h2>
+    <section class="lead lead-model" id="model" aria-label="Interactive 3D model">
       <figure class="model3d" id="model3d">
         <div class="m3-stage">
           <canvas tabindex="0" aria-label="Interactive 3D model of the steel building. Drag to rotate; use the arrow keys when focused, and plus or minus to zoom."></canvas>
           <div class="m3-tip" hidden></div>
+          <p class="m3-hint" aria-hidden="true">Click and drag to explore</p>
         </div>
+        <div class="m3-meta">
         <div class="m3-bar">
           <div class="m3-layers" role="group" aria-label="Show or hide structural systems">
             <button type="button" data-layer="mrf" aria-pressed="true"><i style="background:#1f5fae"></i>Moment frames</button>
@@ -71,9 +61,22 @@
             <button type="button" data-act="reset">Reset view</button>
           </div>
         </div>
-        <figcaption><b>Interactive model.</b> Drag to rotate, and hover over or tap a member to name it. Turn the systems on and off to see how the building carries load: moment frames on lines A and C resist east&ndash;west wind, braced frames on lines 1 and 5 resist north&ndash;south wind, and the gravity framing and south-wing trusses carry floor, roof, patio and equipment loads to the columns. Geometry follows our ETABS model; member sizes are not to scale.</figcaption>
+        <figcaption><b>Interactive model.</b> It turns on its own; click and drag to take over, and hover over or tap a member to name it. Turn the systems on and off to see how the building carries load: moment frames on lines A and C resist east&ndash;west wind, braced frames on lines 1 and 5 resist north&ndash;south wind, and the gravity framing and south-wing trusses carry floor, roof, patio and equipment loads to the columns. Geometry follows our ETABS model; member sizes are not to scale.</figcaption>
+        </div>
       </figure>
       <noscript><p>The interactive model needs JavaScript. The ETABS model is shown in Figure 2 below.</p></noscript>
+    </section>
+
+    <!-- ===== Entry introduction (required by CIV382) ===== -->
+    <section class="section">
+      <div class="intro-box">
+        <p class="eyebrow">Introduction</p>
+        <div class="prose">
+          <p>This entry comes from the term project for CIV312: Steel and Timber Design, which I completed in Fall 2026. Working as a design team, we acted as a structural engineering firm hired to design a new two-storey steel office building in Québec City. The building has open-plan offices, a single-storey event space and a rooftop patio that carries a 60&nbsp;kN mechanical unit. The project ran in two stages: a preliminary design based on hand calculations, then a final design that included an ETABS model, full member design to CSA S16-24 and NBCC 2020, and three detailed connections drawn to scale in AutoCAD.</p>
+          <p>This is the most complete structural design I have done: we started with a blank floor plan, worked through loads, analysis, member sizing and connections, and ended with drawings a fabricator could read. Throughout the project, I checked the ETABS output against hand calculations before using it for design.</p>
+          <p><b>Attribution:</b> This was a group project of four students, and each of us led one structural system. I was responsible for the full ETABS model, the south-wing truss system, and the design and drafting of the brace-to-gusset connection. My teammates led the moment-resisting frames, the gravity frame and the braced frames. I also supported calculations across the team and checked my teammates' work. Sections 3, 4 and 6 and the truss design in Section 2 are mainly my own work. The member table and the overall design process show the team's combined result.</p>
+        </div>
+      </div>
     </section>
 
     <section class="section">
@@ -257,5 +260,6 @@
     </div>
   </footer>
   <script src="../assets/js/structure3d.js"></script>
+  <script src="../assets/js/site.js"></script>
 </body>
 </html>
