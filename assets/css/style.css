@@ -372,3 +372,15 @@ html, body { overflow-x: clip; }
 figure.diagram svg { background: #f1f2f2; border-radius: 2px; }
 figure.photo img { background: #f1f2f2; }
 ::selection { background: var(--orange); color: #fff; }
+
+/* ---------- Links: neutral underlines (no red "spell-check" look) ---------- */
+a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s; }
+a:hover { color: var(--orange); text-decoration-color: currentColor; }
+.site-nav a[aria-current="page"] { box-shadow: none; color: var(--graphite); position: relative; }
+.site-nav a[aria-current="page"]:not(.nav-cta)::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--orange); transform: translateX(-50%);
+}
+.cv-link { box-shadow: none; text-decoration: none; }
+.cv-link::after { content: ""; display: inline-block; width: 18px; height: 1px; background: currentColor; vertical-align: middle; margin-left: 10px; transition: width .3s var(--ease); }
+.cv-link:hover::after { width: 30px; }
