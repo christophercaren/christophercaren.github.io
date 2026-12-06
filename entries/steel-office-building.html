@@ -27,7 +27,7 @@
     <div class="inner">
       <div>
         <p class="eyebrow">Entry 02, third-year course project</p>
-        <h1>Steel office building structural design</h1>
+        <h1>Steel Office Building Structural Design</h1>
         <dl class="title-block">
           <div><dt>Course</dt><dd>CIV312 Steel &amp; Timber Design, U of T</dd></div>
           <div><dt>Role</dt><dd>ETABS model lead; truss &amp; brace connection design</dd></div>
@@ -85,7 +85,7 @@
 
           <!-- 1. Brief -->
           <p class="eyebrow">1.0&ensp;The brief</p>
-          <h2>A two-storey office with a rooftop patio</h2>
+          <h2>A Two-Storey Office with a Rooftop Patio</h2>
           <p>The client, a Québec City company, wanted a new office to bring employees back in person. The building measures 30&nbsp;m by 24&nbsp;m in plan, with four 7.5&nbsp;m bays one way and three 8&nbsp;m bays the other. The north and central wings are two storeys of office space. The south wing is a single tall storey for events and exhibitions. Its roof becomes a patio on one side and a regular roof on the other, and the regular roof carries a 60&nbsp;kN mechanical unit.</p>
 
           <div class="stats" aria-label="Project at a glance">
@@ -99,7 +99,7 @@
 
           <!-- 2. Process -->
           <p class="eyebrow" style="margin-top:88px">2.0&ensp;Design process</p>
-          <h2>From hand calculations to a calculated model</h2>
+          <h2>From Hand Calculations to a Calculated Model</h2>
           <p>We designed the building in two stages. In each stage, the hand calculations and the computer model checked each other.</p>
           <ol class="steps">
             <li><b>Loads from the codes</b>We worked out dead loads from the roof and floor build-ups, live loads for office and patio occupancy, snow for a flat roof, and the wind pressures in the brief. All followed NBCC 2020.</li>
@@ -109,7 +109,7 @@
             <li><b>Connections and drawings</b>We designed a shear tab, a column base plate and a brace-to-gusset splice, and drew each one to scale in AutoCAD.</li>
           </ol>
 
-          <h3>Design decision: the south-wing trusses</h3>
+          <h3>Design Decision: The South-Wing Trusses</h3>
           <p>We began the design with the trusses, because they carry the heaviest and least regular loads in the building: the patio occupancy and the four point loads from the mechanical unit's base. The brief limited truss depth to 1.2&nbsp;m and required a web-to-chord node under every equipment point load. After the preliminary submission, we revised the layout. We added web members and put verticals directly under the equipment corners, so each point load goes straight into a node instead of bending the chord. Partway through, the team also changed how the patio was loaded. Section 7 describes that change. All chords use one double-angle section and all web members use another, which keeps fabrication simple.</p>
 
           <figure class="photo">
@@ -119,7 +119,7 @@
 
           <!-- 3. ETABS -->
           <p class="eyebrow" style="margin-top:88px">3.0&ensp;Modelling</p>
-          <h2>Building the model in ETABS</h2>
+          <h2>Building the Model in ETABS</h2>
           <p>Most of the modelling work was making the model behave like the real structure and not like a default frame. Each assumption in the brief became a setting in the model:</p>
           <ul>
             <li>Gravity beams and braced-frame beams are released for strong-axis moment at their ends, so they act as simple spans.</li>
@@ -136,7 +136,7 @@
 
           <!-- 4. Loads -->
           <p class="eyebrow" style="margin-top:88px">4.0&ensp;Loads and combinations</p>
-          <h2>Testing every way the building can be loaded</h2>
+          <h2>Testing Every Way the Building Can Be Loaded</h2>
           <p>We split the loads into separate patterns so ETABS could combine them in every arrangement NBCC requires. This mattered most for wind. The brief gave three pressure zones (P1&nbsp;=&nbsp;3.0&nbsp;kPa, P2&nbsp;=&nbsp;−1.9&nbsp;kPa, P3&nbsp;=&nbsp;−2.9&nbsp;kPa) and warned that wind can reverse direction. We modelled ten wind patterns that cover both building directions and their reversals, so the worst case for each member is found by checking every option instead of guessing one.</p>
 
           <div class="table-wrap">
@@ -159,7 +159,7 @@
 
           <!-- 5. Members -->
           <p class="eyebrow" style="margin-top:88px">5.0&ensp;Member design</p>
-          <h2>Sizing every member to CSA S16-24</h2>
+          <h2>Sizing Every Member to CSA S16-24</h2>
           <p>With the governing forces known, we designed each member type for the failure modes that apply to it. Braces were designed as tension–compression members, governed by buckling. Moment-frame beams and columns were designed as beam-columns using the combined axial and bending checks. Gravity girders were checked for bending with lateral support only at the joists. Truss members were designed for axial force. All steel is G40.21 350W.</p>
 
           <div class="table-wrap">
@@ -178,7 +178,7 @@
 
           <!-- 6. Connection -->
           <p class="eyebrow" style="margin-top:88px">6.0&ensp;Connection design</p>
-          <h2>Detailing the brace-to-gusset splice</h2>
+          <h2>Detailing the Brace-to-Gusset Splice</h2>
           <p>The braced-frame connection has to carry the full first-storey brace tension into the beam–column joint. The brief required two splice plates, one on each side of the brace web, bolted to a gusset that is welded to the girder and the column.</p>
 
           <figure class="photo">
@@ -213,14 +213,14 @@
 
           <!-- 7. Team -->
           <p class="eyebrow" style="margin-top:88px">7.0&ensp;Collaboration</p>
-          <h2>Working as a design team</h2>
+          <h2>Working as a Design Team</h2>
           <p>We split the building the way a design office would: by system. Each of the four of us owned one system: the trusses, the moment-resisting frames, the gravity frame or the braced frames. We set internal deadlines ahead of both the preliminary and final submissions. Because I ran the ETABS model, every system passed through me. Forces from the model went out to each owner, and their section choices came back into the model. That made me the natural person to check that everyone's numbers agreed.</p>
-          <h3>Catching a loading error early</h3>
+          <h3>Catching a Loading Error Early</h3>
           <p>Our biggest coordination test was the patio. At first we analyzed it as an occupied floor, applying occupancy loads but no partitions. As the design developed, it became clear this didn't match how the space was actually built. Rather than let each of us keep designing on a doubtful assumption, we stopped calculations and held a team meeting. We agreed to treat the patio as a roof for dead load, using the roof build-up, and we confirmed that interpretation with the teaching staff before continuing.</p>
           <blockquote class="pull">Pausing slowed us down briefly. Continuing would have carried the error into every member below the patio.</blockquote>
           <p>Pausing was the right call because loads add up through a structure. The patio loads feed the trusses, the trusses feed the columns, and the columns feed the foundations and the lateral frames. An error at the top would have spread through every system. This matched what I learned on site as an inspector: when something doesn't look right, stop, bring the right people together and confirm before building on it.</p>
 
-          <h3>What I take forward</h3>
+          <h3>What I Take Forward</h3>
           <p>This project showed me how a structural model is only as good as the assumptions put into it. A wrong release or a missing wind pattern doesn't cause an error message; it quietly gives the wrong forces. Checking ETABS against hand calculations, and drawing connections to scale, are the habits I want to bring to a structural design co-op.</p>
         </article>
 
@@ -244,7 +244,7 @@
     <hr class="rule">
     <section class="section">
       <nav class="pager" aria-label="Entries">
-        <a href="work-term-eis.html">Previous: On-site inspection</a>
+        <a href="work-term-eis.html">Previous: On-Site Inspection</a>
         <a href="resume.html">Next: Resume</a>
       </nav>
     </section>
