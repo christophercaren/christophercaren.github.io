@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1796521117">
+  <link rel="stylesheet" href="assets/css/style.css?v=1796521312">
 </head>
 <body>
   <header class="site-header">
@@ -46,7 +46,7 @@
           </g>
         </svg>
         <figcaption>
-          <span>A tied-arch bridge. Move across the deck to load it.</span>
+          <span>A tied-arch bridge. Scroll to move a load across the deck.</span>
           <span class="readout" id="readout">Unloaded</span>
         </figcaption>
       </figure>
@@ -175,25 +175,31 @@
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 
-    function setFromEvent(e) {
-      var r = svg.getBoundingClientRect();
-      var a = ((e.clientX - r.left) / r.width * 1200 - L0) / SPAN;
-      if (a < 0.03 || a > 0.97) { release(); return; }
-      if (amp < 0.01) pos = a;
-      posT = a; target = 1; load.classList.add('on');
-      readout.textContent = 'Point load at ' + Math.round(a * 100) + '% of span';
+    // Scroll drives the load: it enters at the left support and crosses the span
+    // as the bridge scrolls out of view, then eases off again back at the top.
+    function fromScroll() {
+      var r = fig.getBoundingClientRect();
+      var start = r.top + window.scrollY;               // bridge position on the page
+      var end = Math.max(1, start + r.height - 70);     // until it scrolls under the header
+      var p = Math.max(0, Math.min(1, window.scrollY / end));
+      var a = 0.06 + 0.88 * p;
+      posT = a;
+      if (p > 0.002) {
+        if (amp < 0.01) pos = a;
+        target = 1; load.classList.add('on');
+        readout.textContent = 'Point load at ' + Math.round(a * 100) + '% of span';
+      } else {
+        target = 0; load.classList.remove('on'); readout.textContent = 'Unloaded';
+      }
       kick();
     }
-    function release() { target = 0; load.classList.remove('on'); readout.textContent = 'Unloaded'; kick(); }
-
-    svg.addEventListener('pointermove', setFromEvent);
-    svg.addEventListener('pointerdown', setFromEvent);
-    svg.addEventListener('pointerleave', release);
-    svg.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') release(); });
+    window.addEventListener('scroll', fromScroll, { passive: true });
+    window.addEventListener('resize', fromScroll);
+    fromScroll();
 
     render();
   })();
   </script>
-  <script src="assets/js/site.js?v=1796521117"></script>
+  <script src="assets/js/site.js?v=1796521312"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@ a:hover { color: var(--orange); }
 .home-hero .sub p { margin: 0; max-width: 46ch; }
 
 .bridge { margin: 36px 0 0; position: relative; }
-.bridge svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
+.bridge svg { width: 100%; height: auto; display: block; }
 .bridge .arch, .bridge .deck, .bridge .hanger, .bridge .pier { fill: none; stroke: var(--graphite); stroke-linecap: round; }
 .bridge .arch { stroke-width: 2.2; }
 .bridge .deck { stroke-width: 3; }
