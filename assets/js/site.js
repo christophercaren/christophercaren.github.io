@@ -59,10 +59,10 @@
   function ease(x) { return 1 - Math.pow(1 - x, 3); }
 
   // progress: 0 when the element's top reaches the bottom of the screen,
-  // 1 once it reaches the middle of the screen
+  // 1 once it is three quarters of the way up the screen
   function progress(el, vh) {
     var r = el.getBoundingClientRect();
-    return clamp((vh - r.top) / (vh * 0.5));
+    return clamp((vh - r.top) / (vh * 0.75));
   }
 
   var ticking = false;
