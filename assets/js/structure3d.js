@@ -17,6 +17,18 @@
     truss:   { name: 'South-wing truss', color: '#1f9a83' }
   };
   var on = { gravity: true, mrf: true, cbf: true, truss: true, floors: true };
+  var C = {};
+  function readTheme() {
+    var cs = getComputedStyle(document.documentElement);
+    function v(n, d) { return (cs.getPropertyValue(n) || '').trim() || d; }
+    SYS.gravity.color = v('--m3-gravity', '#b4babf');
+    SYS.mrf.color = v('--m3-mrf', '#1f5fae');
+    SYS.cbf.color = v('--m3-cbf', '#d1462f');
+    SYS.truss.color = v('--m3-truss', '#1f9a83');
+    if (SYS.equip) SYS.equip.color = v('--m3-equip', '#6e767d');
+    C.grid = v('--m3-grid', '#d3d6d8'); C.floor = v('--m3-floor', 'rgba(110,118,125,0.07)');
+    C.hot = v('--m3-hot', '#111417'); C.bubble = v('--m3-bubble', '#ffffff'); C.label = v('--m3-label', '#6e767d');
+  }
 
   var X = [0, 7.5, 15, 22.5, 30], NUM = ['1', '2', '3', '4', '5'];
   var Y = { A: 0, B: 8, C: 16, D: 24 };
@@ -111,6 +123,7 @@
     M.push({ a: box[e[0]], b: box[e[1]], sys: 'equip', w: 1, label: 'Mechanical unit, 60 kN' });
   });
   SYS.equip = { name: 'Equipment load', color: '#6e767d' };
+  readTheme();
 
   // ---------- Camera ----------
   var target = [15, 12, 3.2];
@@ -157,7 +170,7 @@
     // grid bubbles on the ground
     ctx.font = '500 12px Archivo, Helvetica, Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.strokeStyle = '#d3d6d8'; ctx.lineWidth = 1;
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
     X.forEach(function (x, i) { gridLine([x, -1.5, 0], [x, 25.5, 0], NUM[i], [x, -3.2, 0]); });
     Object.keys(Y).forEach(function (g) { gridLine([-1.5, Y[g], 0], [31.5, Y[g], 0], g, [-3.2, Y[g], 0]); });
 
@@ -183,7 +196,7 @@
         ctx.beginPath();
         it.pts.forEach(function (q, i) { i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
         ctx.closePath();
-        ctx.fillStyle = 'rgba(110,118,125,0.07)';
+        ctx.fillStyle = C.floor;
         ctx.fill();
         return;
       }
@@ -191,7 +204,7 @@
       var depth = Math.max(0.45, Math.min(1.6, ref / it.z)) * Math.max(0.6, Math.min(1, F / 800));
       var hot = hover && hover.m === m;
       var same = hover && hover.m.label === m.label;
-      ctx.strokeStyle = hot || same ? '#111417' : s.color;
+      ctx.strokeStyle = hot || same ? C.hot : s.color;
       ctx.globalAlpha = hover && !same ? 0.55 : 1;
       ctx.lineWidth = (m.w * depth) * (hot || same ? 1.7 : 1);
       ctx.lineCap = 'round';
@@ -204,12 +217,12 @@
     var p = proj(a), q = proj(b), c = proj(at);
     if (p[2] <= 0 || q[2] <= 0 || c[2] <= 0) return;
     ctx.setLineDash([6, 5]);
-    ctx.strokeStyle = '#d3d6d8';
+    ctx.strokeStyle = C.grid;
     ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = C.bubble;
     ctx.beginPath(); ctx.arc(c[0], c[1], 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#6e767d'; ctx.fillText(label, c[0], c[1] + 0.5);
+    ctx.fillStyle = C.label; ctx.fillText(label, c[0], c[1] + 0.5);
   }
 
   // ---------- Interaction ----------

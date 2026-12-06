@@ -344,3 +344,31 @@ html, body { overflow-x: clip; }
   .site-nav a { font-size: 14px; }
   .site-nav a[href$="#about"] { display: none; }
 }
+
+/* =========================================================
+   Inverted (dark) colour scheme
+   To go back to the light scheme, delete this block.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --white: #14171a;      /* page background */
+  --mist: #1c2024;       /* panels */
+  --line: #30363b;       /* hairlines */
+  --steel: #98a0a7;      /* secondary text */
+  --graphite: #eceeef;   /* primary text and line work */
+  --orange: #ec5b40;     /* accent */
+  --m3-mrf: #5b9bea; --m3-cbf: #ec5b40; --m3-gravity: #5d656c; --m3-truss: #35c4a2; --m3-equip: #98a0a7;
+  --m3-grid: #30363b; --m3-floor: rgba(255,255,255,0.045); --m3-hot: #ffffff; --m3-bubble: #14171a; --m3-label: #98a0a7;
+  --m3-floor-dot: #3a4147;
+}
+.site-header { background: rgba(20,23,26,.88); }
+.band .prose p { color: #c4c9cd; }
+.work-row.pending .t, .m3-bar button[aria-pressed="false"] { color: #555c62; }
+.bridge .hanger { stroke: #6b737a; }
+.m3-hint { background: rgba(20,23,26,.8); }
+.site-nav a.nav-cta { color: #14171a; background: #eceeef; }
+.site-nav a.nav-cta:hover, .site-nav a.nav-cta:focus-visible, .site-nav a.nav-cta[aria-current="page"] { color: #fff; background: var(--orange); }
+/* drawings and the schematic stay on a light sheet so their linework reads */
+figure.diagram svg { background: #f1f2f2; border-radius: 2px; }
+figure.photo img { background: #f1f2f2; }
+::selection { background: var(--orange); color: #fff; }
