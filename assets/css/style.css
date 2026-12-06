@@ -328,3 +328,19 @@ html, body { overflow-x: clip; }
   .cv-group { grid-template-columns: 1fr; gap: 14px; }
   .cv-skills div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- Resume button in the header ---------- */
+.site-header .inner { align-items: center; }
+.site-nav { align-items: center; }
+.site-nav a.nav-cta {
+  color: var(--white); background: var(--graphite); border-radius: 999px; padding: 6px 16px; font-weight: 500;
+  box-shadow: none; transition: background .25s var(--ease);
+}
+.site-nav a.nav-cta:hover, .site-nav a.nav-cta:focus-visible, .site-nav a.nav-cta[aria-current="page"] { background: var(--orange); color: var(--white); box-shadow: none; }
+@media (max-width: 640px) { .site-nav a.nav-cta { padding: 5px 12px; } }
+.brand { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: 14px; }
+  .site-nav a[href$="#about"] { display: none; }
+}
