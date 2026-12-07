@@ -395,3 +395,11 @@ a:hover { color: var(--orange); text-decoration-color: currentColor; }
 .yt:hover .yt-play, .yt:focus-visible .yt-play { background: var(--orange); border-color: var(--orange); }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 760px) { .reel { grid-template-columns: 1fr; } }
+
+/* ---------- Global introduction ---------- */
+.gi h3 { font-size: 15px; font-weight: 600; color: var(--orange); margin: 36px 0 8px; letter-spacing: 0; font-family: var(--font); }
+.gi-list { list-style: none; counter-reset: gi; padding: 0 !important; margin: 8px 0 24px; border-top: 1px solid var(--line); }
+.gi-list li { counter-increment: gi; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.gi-list li::before { content: "0" counter(gi); position: absolute; left: 0; top: 17px; color: var(--steel); font-variant-numeric: tabular-nums; font-size: 15px; }
+.gi-list a { display: block; font-weight: 600; font-size: 18px; text-decoration: none; margin-bottom: 4px; }
+.gi-list span { display: block; color: #c4c9cd; }
