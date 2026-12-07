@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1796670224">
+  <link rel="stylesheet" href="../assets/css/style.css?v=1796670430">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
         <h1>Steel Office Building Structural Design</h1>
         <dl class="title-block">
           <div><dt>Course</dt><dd>CIV312 Steel &amp; Timber Design, U of T</dd></div>
-          <div><dt>Role</dt><dd>ETABS model lead; truss &amp; brace connection design</dd></div>
+          <div><dt>Role</dt><dd>ETABS model lead, truss and brace connection design</dd></div>
           <div><dt>Codes</dt><dd>CSA S16-24, NBCC 2020</dd></div>
           <div><dt>Date</dt><dd>Fall 2026</dd></div>
         </dl>
@@ -43,7 +43,7 @@
     <section class="lead lead-model" id="model" aria-label="Interactive 3D model">
       <figure class="model3d" id="model3d">
         <div class="m3-stage">
-          <canvas tabindex="0" aria-label="Interactive 3D model of the steel building. Drag to rotate; use the arrow keys when focused, and plus or minus to zoom."></canvas>
+          <canvas tabindex="0" aria-label="Interactive 3D model of the steel building. Drag to rotate, or use the arrow keys when focused. Plus and minus zoom."></canvas>
           <div class="m3-tip" hidden></div>
           <p class="m3-hint" aria-hidden="true">Click and drag to explore</p>
         </div>
@@ -62,7 +62,7 @@
             <button type="button" data-act="reset">Reset view</button>
           </div>
         </div>
-        <figcaption>Interactive model: click and drag to rotate.</figcaption>
+        <figcaption>Interactive model. Click and drag to rotate.</figcaption>
         </div>
       </figure>
       <noscript><p>The interactive model needs JavaScript. The ETABS model is shown in Figure 2 below.</p></noscript>
@@ -73,9 +73,9 @@
       <div class="intro-box">
         <p class="eyebrow">Introduction</p>
         <div class="prose">
-          <p>This entry comes from the term project for CIV312: Steel and Timber Design, which I completed in Fall 2026. Working as a design team, we acted as a structural engineering firm hired to design a new two-storey steel office building in Québec City. The building has open-plan offices, a single-storey event space and a rooftop patio that carries a 60&nbsp;kN mechanical unit. The project ran in two stages: a preliminary design based on hand calculations, then a final design that included an ETABS model, full member design to CSA S16-24 and NBCC 2020, and three detailed connections drawn to scale in AutoCAD.</p>
-          <p>This is the most complete structural design I have done: we started with a blank floor plan, worked through loads, analysis, member sizing and connections, and ended with drawings a fabricator could read. Throughout the project, I checked the ETABS output against hand calculations before using it for design.</p>
-          <p><b>Attribution:</b> This was a group project of four students, and each of us led one structural system. I was responsible for the full ETABS model, the south-wing truss system, and the design and drafting of the brace-to-gusset connection. My teammates led the moment-resisting frames, the gravity frame and the braced frames. I also supported calculations across the team and checked my teammates' work. Sections 3, 4 and 6 and the truss design in Section 2 are mainly my own work. The member table and the overall design process show the team's combined result.</p>
+          <p>This entry comes from the term project for CIV312 Steel and Timber Design, which I completed in Fall 2026. Working as a design team, we acted as a structural engineering firm hired to design a new two-storey steel office building in Québec City. The building has open-plan offices, a single-storey event space and a rooftop patio that carries a 60&nbsp;kN mechanical unit. The project ran in two stages. The first was a preliminary design based on hand calculations, and the second was a final design that included an ETABS model, full member design to CSA S16-24 and NBCC 2020, and three detailed connections drawn to scale in AutoCAD.</p>
+          <p>This is the most complete structural design I have done. We started with a blank floor plan, worked through loads, analysis, member sizing and connections, and ended with drawings a fabricator could read. Throughout the project, I checked the ETABS output against hand calculations before using it for design.</p>
+          <p><b>Attribution.</b> This was a group project of four students, and each of us led one structural system. I was responsible for the full ETABS model, the south-wing truss system, and the design and drafting of the brace-to-gusset connection. My teammates led the moment-resisting frames, the gravity frame and the braced frames. I also supported calculations across the team and checked my teammates' work. Sections 3, 4 and 6 and the truss design in Section 2 are mainly my own work. The member table and the overall design process show the team's combined result.</p>
         </div>
       </div>
     </section>
@@ -104,14 +104,14 @@
           <p>We designed the building in two stages. In each stage, the hand calculations and the computer model checked each other.</p>
           <ol class="steps">
             <li><b>Loads from the codes</b>We worked out dead loads from the roof and floor build-ups, live loads for office and patio occupancy, snow for a flat roof, and the wind pressures in the brief. All followed NBCC 2020.</li>
-            <li><b>Preliminary design by hand</b>We analyzed four representative frames by hand: the braced frame on line 5, the moment frame on line C, the gravity frame on line 2 and the south-wing trusses. We picked first-pass sections with utilization kept below 0.7, which left room for forces to grow once the full model was built.</li>
+            <li><b>Preliminary design by hand</b>We analyzed four representative frames by hand, which were the braced frame on line 5, the moment frame on line C, the gravity frame on line 2 and the south-wing trusses. We picked first-pass sections with utilization kept below 0.7, which left room for forces to grow once the full model was built.</li>
             <li><b>ETABS model</b>We modelled the full building in three dimensions with the correct connection fixities, applied every load pattern and ran the NBCC load combinations.</li>
             <li><b>Final member design</b>We read the governing forces from ETABS, checked them against hand calculations, and designed every member to CSA S16-24 for axial load, bending and combined loading.</li>
             <li><b>Connections and drawings</b>We designed a shear tab, a column base plate and a brace-to-gusset splice, and drew each one to scale in AutoCAD.</li>
           </ol>
 
-          <h3>Design Decision: The South-Wing Trusses</h3>
-          <p>We began the design with the trusses, because they carry the heaviest and least regular loads in the building: the patio occupancy and the four point loads from the mechanical unit's base. The brief limited truss depth to 1.2&nbsp;m and required a web-to-chord node under every equipment point load. After the preliminary submission, we revised the layout. We added web members and put verticals directly under the equipment corners, so each point load goes straight into a node instead of bending the chord. Partway through, the team also changed how the patio was loaded. Section 7 describes that change. All chords use one double-angle section and all web members use another, which keeps fabrication simple.</p>
+          <h3>Redesigning the South-Wing Trusses</h3>
+          <p>We began the design with the trusses, because they carry the heaviest and least regular loads in the building, which are the patio occupancy and the four point loads from the mechanical unit's base. The brief limited truss depth to 1.2&nbsp;m and required a web-to-chord node under every equipment point load. After the preliminary submission, we revised the layout. We added web members and put verticals directly under the equipment corners, so each point load goes straight into a node instead of bending the chord. Partway through, the team also changed how the patio was loaded. Section 7 describes that change. All chords use one double-angle section and all web members use another, which keeps fabrication simple.</p>
 
           <figure class="photo">
             <img src="../assets/img/civ312/elevation-line2.png" alt="ETABS elevation along gridline 2 showing the south-wing truss between axes D and C and the two-storey gravity frame between C and A">
@@ -121,7 +121,7 @@
           <!-- 3. ETABS -->
           <p class="eyebrow" style="margin-top:88px">3.0&ensp;Modelling</p>
           <h2>Building the Model in ETABS</h2>
-          <p>Most of the modelling work was making the model behave like the real structure and not like a default frame. Each assumption in the brief became a setting in the model:</p>
+          <p>Most of the modelling work was making the model behave like the real structure and not like a default frame. Each assumption in the brief became a setting in the model.</p>
           <ul>
             <li>Gravity beams and braced-frame beams are released for strong-axis moment at their ends, so they act as simple spans.</li>
             <li>Moment-frame beams are fixed to the columns so they can resist sway.</li>
@@ -150,7 +150,7 @@
                 <tr><td>Partition</td><td>Super dead</td><td>Partition allowance on office floors (NBCC 4.1.4.1(3))</td></tr>
                 <tr><td>Live Office / Live Patio / Live Roof</td><td>Live</td><td>Occupancy loads by area, kept separate so each can be placed where it governs</td></tr>
                 <tr><td>Snow</td><td>Snow</td><td>Flat-roof snow, no drift accumulation</td></tr>
-                <tr><td>Wind P1 / P2 / P3</td><td>Wind</td><td>Ten patterns: N–S, S–N, W–E and E–W cases for each pressure zone</td></tr>
+                <tr><td>Wind P1 / P2 / P3</td><td>Wind</td><td>Ten patterns covering N–S, S–N, W–E and E–W cases for each pressure zone</td></tr>
               </tbody>
             </table>
           </div>
@@ -184,7 +184,7 @@
 
           <figure class="photo">
             <img src="../assets/img/civ312/connection-elevation.png" alt="AutoCAD elevation of the brace-to-gusset connection at column B-5 and girder 5/B-C">
-            <figcaption><b>Figure 3.</b> Connection elevation at 1:40. The W250×67 brace is spliced to a 10&nbsp;mm gusset with two 10&nbsp;×&nbsp;170&nbsp;×&nbsp;360 plates and eight M20 A325 bolts. The gusset is welded to girder W310×67 and column W200×52, and the brace centreline runs through the working point.</figcaption>
+            <figcaption><b>Figure 3.</b> Connection elevation at a scale of 1 to 40. The W250×67 brace is spliced to a 10&nbsp;mm gusset with two 10&nbsp;×&nbsp;170&nbsp;×&nbsp;360 plates and eight M20 A325 bolts. The gusset is welded to girder W310×67 and column W200×52, and the brace centreline runs through the working point.</figcaption>
           </figure>
 
           <div class="fig-grid">
@@ -200,29 +200,29 @@
 
           <figure class="photo">
             <img src="../assets/img/civ312/detail-1.png" alt="Detail 1 showing the splice plate bolt layout with edge distances and spacings">
-            <figcaption><b>Figure 6.</b> Detail 1, the splice plate bolt layout at 1:20. There are four bolts in the brace web and four in the gusset, with 70&nbsp;mm pitch, 90&nbsp;mm gauge and 40–50&nbsp;mm edge distances. The bolts are bearing-type with threads intercepted.</figcaption>
+            <figcaption><b>Figure 6.</b> Detail 1, the splice plate bolt layout at a scale of 1 to 20. There are four bolts in the brace web and four in the gusset, with 70&nbsp;mm pitch, 90&nbsp;mm gauge and 40–50&nbsp;mm edge distances. The bolts are bearing-type with threads intercepted.</figcaption>
           </figure>
 
-          <p>We checked the connection against every limit state in CSA S16-24 that could govern:</p>
+          <p>We checked the connection against every limit state in CSA S16-24 that could govern.</p>
           <ul class="callouts">
-            <li><b>Bolt shear</b>: eight M20 A325 bolts in double shear, with threads intercepted.</li>
-            <li><b>Bearing</b>: the bolts bearing on the brace web, the gusset and the splice plates.</li>
-            <li><b>Block shear</b>: the tear-out paths through the bolt groups in the brace web, the gusset and the splice plates.</li>
-            <li><b>Weld capacity</b>: the 6&nbsp;mm fillet welds that attach the gusset to the girder and the column.</li>
+            <li><b>Bolt shear</b>Eight M20 A325 bolts in double shear, with threads intercepted.</li>
+            <li><b>Bearing</b>The bolts bearing on the brace web, the gusset and the splice plates.</li>
+            <li><b>Block shear</b>The tear-out paths through the bolt groups in the brace web, the gusset and the splice plates.</li>
+            <li><b>Weld capacity</b>The 6&nbsp;mm fillet welds that attach the gusset to the girder and the column.</li>
           </ul>
           <p>The drawings also show why detailing matters. The brace web (8.89&nbsp;mm) is thinner than the gusset (10&nbsp;mm), so a 1&nbsp;mm filler is needed for the splice plates to sit flat on both sides. This kind of detail doesn't show up in a hand calculation, but a fabricator would see it right away. It is the design-for-construction thinking that links this entry to my work term.</p>
 
           <!-- 7. Team -->
           <p class="eyebrow" style="margin-top:88px">7.0&ensp;Collaboration</p>
           <h2>Working as a Design Team</h2>
-          <p>We split the building the way a design office would: by system. Each of the four of us owned one system: the trusses, the moment-resisting frames, the gravity frame or the braced frames. We set internal deadlines ahead of both the preliminary and final submissions. Because I ran the ETABS model, every system passed through me. Forces from the model went out to each owner, and their section choices came back into the model. That made me the natural person to check that everyone's numbers agreed.</p>
+          <p>We split the building the way a design office would, by system. Each of the four of us owned one system, either the trusses, the moment-resisting frames, the gravity frame or the braced frames. We set internal deadlines ahead of both the preliminary and final submissions. Because I ran the ETABS model, every system passed through me. Forces from the model went out to each owner, and their section choices came back into the model. That made me the natural person to check that everyone's numbers agreed.</p>
           <h3>Catching a Loading Error Early</h3>
           <p>Our biggest coordination test was the patio. At first we analyzed it as an occupied floor, applying occupancy loads but no partitions. As the design developed, it became clear this didn't match how the space was actually built. Rather than let each of us keep designing on a doubtful assumption, we stopped calculations and held a team meeting. We agreed to treat the patio as a roof for dead load, using the roof build-up, and we confirmed that interpretation with the teaching staff before continuing.</p>
           <blockquote class="pull">Pausing slowed us down briefly. Continuing would have carried the error into every member below the patio.</blockquote>
-          <p>Pausing was the right call because loads add up through a structure. The patio loads feed the trusses, the trusses feed the columns, and the columns feed the foundations and the lateral frames. An error at the top would have spread through every system. This matched what I learned on site as an inspector: when something doesn't look right, stop, bring the right people together and confirm before building on it.</p>
+          <p>Pausing was the right call because loads add up through a structure. The patio loads feed the trusses, the trusses feed the columns, and the columns feed the foundations and the lateral frames. An error at the top would have spread through every system. This matched what I learned on site as an inspector. When something doesn't look right, stop, bring the right people together and confirm before building on it.</p>
 
           <h3>What I Take Forward</h3>
-          <p>This project showed me how a structural model is only as good as the assumptions put into it. A wrong release or a missing wind pattern doesn't cause an error message; it quietly gives the wrong forces. Checking ETABS against hand calculations, and drawing connections to scale, are the habits I want to bring to a structural design co-op.</p>
+          <p>This project showed me how a structural model is only as good as the assumptions put into it. A wrong release or a missing wind pattern doesn't cause an error message. It quietly gives the wrong forces. Checking ETABS against hand calculations, and drawing connections to scale, are the habits I want to bring to a structural design co-op.</p>
         </article>
 
         <aside class="aside" aria-label="Entry summary">
@@ -235,7 +235,7 @@
             <li>Checking software output against hand calculations</li>
           </ul>
           <h4 style="margin-top:20px">Source documents</h4>
-          <p style="margin:0">CIV312 term project: preliminary design (Nov 2026) and final design report (Dec 2026). Group work.</p>
+          <p style="margin:0">CIV312 term project, with a preliminary design (Nov 2026) and final design report (Dec 2026). Group work.</p>
           <h4 style="margin-top:20px">Software</h4>
           <p style="margin:0">ETABS, AutoCAD, Excel</p>
         </aside>
@@ -245,8 +245,8 @@
     <hr class="rule">
     <section class="section">
       <nav class="pager" aria-label="Entries">
-        <a href="work-term-eis.html">Previous: On-Site Inspection</a>
-        <a href="resume.html">Next: Resume</a>
+        <a href="work-term-eis.html">Previous, On-Site Inspection</a>
+        <a href="resume.html">Next, Resume</a>
       </nav>
     </section>
   </main>
@@ -260,7 +260,7 @@
       <span>Mississauga, Ontario</span>
     </div>
   </footer>
-  <script src="../assets/js/structure3d.js?v=1796670224"></script>
-  <script src="../assets/js/site.js?v=1796670224"></script>
+  <script src="../assets/js/structure3d.js?v=1796670430"></script>
+  <script src="../assets/js/site.js?v=1796670430"></script>
 </body>
 </html>

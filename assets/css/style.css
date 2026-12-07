@@ -403,3 +403,4 @@ a:hover { color: var(--orange); text-decoration-color: currentColor; }
 .gi-list li::before { content: "0" counter(gi); position: absolute; left: 0; top: 17px; color: var(--steel); font-variant-numeric: tabular-nums; font-size: 15px; }
 .gi-list a { display: block; font-weight: 600; font-size: 18px; text-decoration: none; margin-bottom: 4px; }
 .gi-list span { display: block; color: #c4c9cd; }
+.callouts li b { display: block; }
