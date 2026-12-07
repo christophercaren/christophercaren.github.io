@@ -107,6 +107,20 @@
       bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
     }
   }
+
+  // ---- YouTube: show a thumbnail; load the player only when clicked ----
+  document.querySelectorAll('a.yt[data-id]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-id') + '?autoplay=1&rel=0';
+      f.title = a.getAttribute('aria-label').replace('Play video: ', '');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var holder = document.createElement('div'); holder.className = 'yt';
+      holder.appendChild(f); a.replaceWith(holder);
+    });
+  });
   var bar = document.querySelector('.progress');
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
