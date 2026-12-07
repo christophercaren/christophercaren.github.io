@@ -155,7 +155,7 @@
             </table>
           </div>
 
-          <p>These patterns feed load combinations 1 to 4 of NBCC 2020 Table 4.1.3.2-A. Each combination has one principal load at full factor and companion loads at reduced factors. The mechanical unit counts as dead load, and NBCC's 0.9D cases cover situations where dead load works against the principal load. Live and snow loads were never combined in the governing combinations. The course staff's reasoning was that people would not be on the roof while it carried that much snow. They appear together only in the required sample hand calculation (1.25D&nbsp;+&nbsp;1.5L&nbsp;+&nbsp;1.0S). ETABS can't apply NBCC's live load reduction factor, so we applied it by hand to the live-load results for each member.</p>
+          <p>These patterns feed load combinations 1 to 4 of NBCC 2020 Table 4.1.3.2-A. Each combination has one principal load at full factor and companion loads at reduced factors. The mechanical unit counts as dead load, and NBCC's 0.9D cases cover situations where dead load works against the principal load. Live and snow loads were never combined in the governing combinations. The course staff's reasoning was that people would not be on the roof while it carried that much snow. They appear together only in the required sample hand calculation (1.25D&nbsp;+&nbsp;1.5L&nbsp;+&nbsp;1.0S). ETABS cannot apply NBCC's live load reduction factor, so we applied it by hand to the live-load results for each member.</p>
           <p>We checked the model before trusting it. Before using the ETABS axial, shear and moment demands for design, we verified them against hand calculations, including the brace in compression, the first-storey column and the moment-frame beam.</p>
 
           <!-- 5. Members -->
@@ -210,19 +210,19 @@
             <li><b>Block shear</b>The tear-out paths through the bolt groups in the brace web, the gusset and the splice plates.</li>
             <li><b>Weld capacity</b>The 6&nbsp;mm fillet welds that attach the gusset to the girder and the column.</li>
           </ul>
-          <p>The drawings also show why detailing matters. The brace web (8.89&nbsp;mm) is thinner than the gusset (10&nbsp;mm), so a 1&nbsp;mm filler is needed for the splice plates to sit flat on both sides. This kind of detail doesn't show up in a hand calculation, but a fabricator would see it right away. It is the design-for-construction thinking that links this entry to my work term.</p>
+          <p>The drawings also show why detailing matters. The brace web (8.89&nbsp;mm) is thinner than the gusset (10&nbsp;mm), so a 1&nbsp;mm filler is needed for the splice plates to sit flat on both sides. This kind of detail does not show up in a hand calculation, but a fabricator would see it right away. It is the design-for-construction thinking that links this entry to my work term.</p>
 
           <!-- 7. Team -->
           <p class="eyebrow" style="margin-top:88px">7.0&ensp;Collaboration</p>
           <h2>Working as a Design Team</h2>
           <p>We split the building the way a design office would, by system. Each of the four of us owned one system, either the trusses, the moment-resisting frames, the gravity frame or the braced frames. We set internal deadlines ahead of both the preliminary and final submissions. Because I ran the ETABS model, every system passed through me. Forces from the model went out to each owner, and their section choices came back into the model. That made me the natural person to check that everyone's numbers agreed.</p>
           <h3>Catching a Loading Error Early</h3>
-          <p>Our biggest coordination test was the patio. At first we analyzed it as an occupied floor, applying occupancy loads but no partitions. As the design developed, it became clear this didn't match how the space was actually built. Rather than let each of us keep designing on a doubtful assumption, we stopped calculations and held a team meeting. We agreed to treat the patio as a roof for dead load, using the roof build-up, and we confirmed that interpretation with the teaching staff before continuing.</p>
+          <p>Our biggest coordination test was the patio. At first we analyzed it as an occupied floor, applying occupancy loads but no partitions. As the design developed, it became clear this did not match how the space was actually built. Rather than let each of us keep designing on a doubtful assumption, we stopped calculations and held a team meeting. We agreed to treat the patio as a roof for dead load, using the roof build-up, and we confirmed that interpretation with the teaching staff before continuing.</p>
           <blockquote class="pull">Pausing slowed us down briefly. Continuing would have carried the error into every member below the patio.</blockquote>
-          <p>Pausing was the right call because loads add up through a structure. The patio loads feed the trusses, the trusses feed the columns, and the columns feed the foundations and the lateral frames. An error at the top would have spread through every system. This matched what I learned on site as an inspector. When something doesn't look right, stop, bring the right people together and confirm before building on it.</p>
+          <p>Pausing was the right call because loads add up through a structure. The patio loads feed the trusses, the trusses feed the columns, and the columns feed the foundations and the lateral frames. An error at the top would have spread through every system. This matched what I learned on site as an inspector. When something does not look right, stop, bring the right people together and confirm before building on it.</p>
 
           <h3>What I Take Forward</h3>
-          <p>This project showed me how a structural model is only as good as the assumptions put into it. A wrong release or a missing wind pattern doesn't cause an error message. It quietly gives the wrong forces. Checking ETABS against hand calculations, and drawing connections to scale, are the habits I want to bring to a structural design co-op.</p>
+          <p>This project showed me how a structural model is only as good as the assumptions put into it. A wrong release or a missing wind pattern does not cause an error message. It quietly gives the wrong forces. Checking ETABS against hand calculations, and drawing connections to scale, are the habits I want to bring to a structural design co-op.</p>
         </article>
 
         <aside class="aside" aria-label="Entry summary">
